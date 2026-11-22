@@ -425,11 +425,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/stop-goal-wrapup.py",
-            "timeout": 10
-          },
-          {
-            "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/stop-context-wrapup.py",
             "timeout": 10
           }
@@ -450,16 +445,6 @@
             "timeout": 8
           }
         ]
-      },
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/precompact-goal-guard.py",
-            "timeout": 10
-          }
-        ]
       }
     ],
     "PostCompact": [
@@ -468,16 +453,6 @@
           {
             "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/postcompact-verify.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/postcompact-goal-rearm.sh",
-            "timeout": 5
           }
         ]
       }
