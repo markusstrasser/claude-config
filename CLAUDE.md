@@ -66,6 +66,8 @@ Historical examples and source pointers: [epistemic evidence](/Users/alien/.clau
 <agent_toolbelt>
 Use `rg` by default and `--no-ignore` for derived/ignored data. For semantic corpus search use the existing `emb` CLI (`~/Projects/emb/README.md`); shell out, never import. Use `ast-grep` for syntax-aware changes. Browser automation: `agent-browser` for headless/isolated work, the interactive browser tool for the operator's logged-in session.
 
+ML/CS work since December 2025 (papers, discussion, lab posts, the operator's bookmarks): before designing an architecture, optimizer, training method or ML experiment, run `frontier find "<the problem as a paragraph>"`; `frontier hot` shows what the field is discussing and `frontier survey --lens <name>` what a field did (`~/Projects/frontier/README.md`).
+
 Prior discussions: `agentlogs search --project <repo> "query"` or `agentlogs recent`. Search the operator's `~/Projects` and relevant sibling READMEs before proposing a tool-shaped capability.
 </agent_toolbelt>
 
