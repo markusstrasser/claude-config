@@ -111,7 +111,7 @@ if [ -n "$WARN" ]; then
     ~/Projects/skills/hooks/hook-trigger-log.sh "dup-read" "$LEVEL" "${fpath##*/}" 2>/dev/null || true
     SAFE_WARN=$(echo "$WARN" | python3 -c 'import sys,json; print(json.dumps(sys.stdin.read().strip()))' 2>/dev/null)
     [ -z "$SAFE_WARN" ] && SAFE_WARN="\"$(echo "$WARN" | tr '"' "'")\""
-    echo "{\"additionalContext\": ${SAFE_WARN}}"
+    echo "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"additionalContext\": ${SAFE_WARN}}}"
     # Shadow logging for ongoing calibration
     SHADOW_LOG="$HOME/.claude/dup-read-shadow.jsonl"
     printf '{"ts":"%s","file":"%s","reads":%s,"ppid":"%s","blocked":%s}\n' \
