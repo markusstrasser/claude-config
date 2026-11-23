@@ -116,7 +116,7 @@
         ]
       },
       {
-        "matcher": "mcp__exa__.*|mcp__claude_ai_Exa__.*|mcp__research__.*|mcp__brave-search__.*|mcp__perplexity__.*|mcp__firecrawl__.*|mcp__scite__.*|mcp__parallel__.*|WebSearch|WebFetch",
+        "matcher": "mcp__exa__.*|mcp__claude_ai_Exa__.*|mcp__research__.*|mcp__brave-search__.*|mcp__firecrawl__.*|mcp__scite__.*|mcp__parallel__.*|WebSearch|WebFetch",
         "hooks": [
           {
             "type": "command",
