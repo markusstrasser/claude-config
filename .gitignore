@@ -11,3 +11,18 @@
 !references/*.md
 !agents/
 !agents/*.md
+# Hooks that settings.json wires and that live only here (the rest are symlinks into skills)
+!hooks/
+hooks/*
+!hooks/billing-alert.sh
+!hooks/posttool-canonical-tool-probe.sh
+!hooks/posttool-loop-tracker.sh
+!hooks/posttool-unsourced-claim-check.sh
+!hooks/rate-limit-backoff.sh
+!hooks/session-init.sh
+!hooks/stop-notify.sh
+!hooks/tab-color.sh
+!hooks/tool-tracker.sh
+!hooks/session-phases/
+hooks/session-phases/*
+!hooks/session-phases/*.sh
