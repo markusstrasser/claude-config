@@ -68,6 +68,8 @@ Use `rg` by default and `--no-ignore` for derived/ignored data. For semantic cor
 
 ML/CS work since December 2025 (papers, discussion, lab posts, the operator's bookmarks): before designing an architecture, optimizer, training method or ML experiment, run `frontier find "<the problem as a paragraph>"`; `frontier hot` shows what the field is discussing and `frontier survey --lens <name>` what a field did (`~/Projects/frontier/README.md`).
 
+Training or evaluating a learner or agent harness: before launching a run, reading its score, proposing more runs or scale, or reporting a result, load the `ml-ladder` skill and fill its preflight block (`scripts/preflight_check.py`). A score a trivial policy also reaches, or a zero with no positive control, is not reported as a result.
+
 Prior discussions: `agentlogs search --project <repo> "query"` or `agentlogs recent`. Search the operator's `~/Projects` and relevant sibling READMEs before proposing a tool-shaped capability.
 </agent_toolbelt>
 
