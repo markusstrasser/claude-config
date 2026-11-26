@@ -13,7 +13,7 @@ After writing a NEW plan or design that is **non-trivial and consequential**, se
 1. **VOI scout (one fork)** — if the plan still names a load-bearing uncertainty, run deterministic probes `<1min` (grep, read, `git log`) or propose longer actions. See `agent-infra/decisions/2026-06-15-voi-sequenced-review.md`.
 2. **Triage** — `review_gate.py triage` on the plan packet → read `dispatch.json` for preset (do not assume `standard`).
 3. **Adjudicate** — `/critique model` with triage preset, `--extract --verify`, subparts if packet is large.
-4. **Closeout later** — after implementation, `/critique close` reviews **design only**; diff was `/diff-review` once. Do not re-review the same diff in critique.
+4. **Closeout later** — after implementation, `/critique close` reviews the design. Apply the global diff-review trigger separately if an implementation risk remains or the user requests review.
 
 Operational detail lives in `skills/critique/SKILL.md`. Preset promotion: `evals/critique_replay/ROUTING_VERDICT.md`.
 
@@ -27,7 +27,7 @@ Operational detail lives in `skills/critique/SKILL.md`. Preset promotion: `evals
 **Skip if:** Plan is small (<30 lines), single-phase, routine implementation, pure research, touches only one repo with no new deps, every remaining mistake would fail loudly within the session, or user explicitly says to skip.
 
 **Also trigger, even when a skip condition matches:**
-- A decision that retires a scientific capability: a stage or dataset whose output someone reads. Route: `/critique model` with the premise scout. Deleting dead code, a redundant gate or a replaced interface during cleanup is not a retirement; it gets the diff review only.
+- A decision that retires a scientific capability requires `/critique model` with the premise scout. This applies to a stage or dataset whose output someone reads. Deleting dead code, a redundant gate or a replaced interface during cleanup follows the global diff-review trigger.
 - The first paid or irreversible launch of a new execution route. Route: one repo-access reviewer (`codex exec` or `llmx --mode agent`) traces the route's code path, and each finding is verified at file:line before launch. Packet critics cannot see the code, so `/critique model` is the wrong tool here.
 
 **Why:** Cross-model review caught identifier naivety, over-engineering (Neo4j for <100K edges), math errors, and invalid joins in the biomedical KG plan — all invisible to the authoring model. But blind adoption is also wrong — models proposed Kùzu when DuckDB+NetworkX was already working. The value is adversarial pressure, not delegation.

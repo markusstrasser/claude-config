@@ -40,7 +40,11 @@ AI text is unverified, including pasted answers and cross-model reviews. Verify 
 
 Pre-frontier model research transfers only when scale-independent; otherwise label its applicability uncertain. Measure the live model for rates, consult papers for methods and controls.
 
-Review triggers apply wherever the document lives. First settle what a probe or quick test can settle, and skip the review when every remaining mistake would fail loudly within the session. Run `/critique model` with the premise scout on what remains of a new plan or design that has 3+ phases or spans 2+ projects, adds a dependency or architectural pattern, and would take over a session to reverse; also on any decision that retires a scientific capability, meaning a stage or dataset (details: `~/.claude/rules/plan-review-gate.md`). Deleting dead code, a redundant gate or a replaced interface is ordinary cleanup. Before the first paid or irreversible launch of a new execution route, have one repo-access reviewer trace that route's code. Skip small or routine work. Diff/PR → `/diff-review` once (ours; Anthropic's built-in is `/code-review`); plan closeout → `/critique close`. Never send the same diff through both review routes. Run deterministic probes before model adjudication.
+Review triggers apply wherever the document lives. Run deterministic probes before model adjudication.
+
+For a diff or PR, use `/diff-review` once if the user asks for a review or a consequential failure mode remains after tests, probes, or a playthrough. Before dispatching on your own initiative, name the failure mode and the affected caller or scenario. Skip independent review for routine work whose behavior the local checks establish.
+
+Run `/critique model` with the premise scout on what remains of a new plan or design that has 3+ phases or spans 2+ projects, adds a dependency or architectural pattern, and would take over a session to reverse. Use the same route for a decision that retires a scientific capability, meaning a stage or dataset someone uses. The triggers are in `~/.claude/rules/plan-review-gate.md`. Deleting dead code, a redundant gate or a replaced interface is ordinary cleanup. Before the first paid or irreversible launch of a new execution route, have one repo-access reviewer trace that route's code. Use `/critique close` for the design at plan closeout and keep the implementation diff in its own review route.
 </ai_text_policy>
 
 <epistemic_discipline>
