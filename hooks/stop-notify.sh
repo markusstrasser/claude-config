@@ -3,6 +3,7 @@
 # Stop hook. Notifications are event-driven, not generic "assistant stopped."
 
 trap 'exit 0' ERR
+[[ -n "${CLAUDE_HOOK_SMOKE:-}${CODEX_HOOK_COMPAT_SMOKE:-}" ]] && exit 0
 
 INPUT=$(cat)
 

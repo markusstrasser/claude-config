@@ -10,6 +10,7 @@
 # i.e. when an episode starts/persists, not on every collision. No sound.
 # exit-6 (billing exhausted) is a separate, non-throttled path: billing-alert.sh.
 COOLDOWN=600   # seconds between surfaced notifications (10 min)
+[[ -n "${CLAUDE_HOOK_SMOKE:-}${CODEX_HOOK_COMPAT_SMOKE:-}" ]] && exit 0
 LOG="$HOME/.claude/logs/rate-limit-hits.log"
 STATE="$HOME/.claude/logs/.rate-limit-notify-last"
 now=$(date +%s)
