@@ -116,41 +116,6 @@
         ]
       },
       {
-        "matcher": "mcp__exa__.*|mcp__claude_ai_Exa__.*|mcp__research__.*|mcp__firecrawl__.*|mcp__scite__.*|WebSearch|WebFetch",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 /Users/alien/Projects/skills/hooks/pretool-research-skill-gate.py"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/pretool-search-burst.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/pretool-consensus-search.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "WebFetch|mcp__research__fetch_paper|mcp__research__save_paper",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/pretool-corpus-remind.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "mcp__exa__web_search_advanced_exa",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/pretool-exa-context-guard.sh"
-          }
-        ]
-      },
-      {
         "hooks": [
           {
             "type": "command",
@@ -187,23 +152,6 @@
           {
             "type": "command",
             "command": "python3 /Users/alien/Projects/skills/hooks/pretool-subagent-settings-guard.py"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/pretool-governance-edit-notice.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/pretool-raw-openai-guard.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/prewrite-frontmatter-inject.sh"
           }
         ]
       },
@@ -215,15 +163,6 @@
             "command": "python3 /Users/alien/Projects/skills/hooks/pretool-monitor-pattern-guard.py"
           }
         ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/pretool-modal-run-detach-nudge.sh"
-          }
-        ]
       }
     ],
     "PostToolUse": [
@@ -233,22 +172,6 @@
           {
             "type": "command",
             "command": "INPUT=$(cat); FPATH=$(echo \"$INPUT\" | grep -oE '\"file_path\"\\s*:\\s*\"[^\"]*MEMORY\\.md\"' | head -1); if [ -n \"$FPATH\" ]; then FILE=$(echo \"$FPATH\" | sed 's/.*\"file_path\"\\s*:\\s*\"//;s/\"//'); if [ -f \"$FILE\" ]; then LINES=$(wc -l < \"$FILE\"); if [ \"$LINES\" -gt 180 ]; then jq -n --arg m \"WARNING: MEMORY.md is $LINES lines (limit 200, truncated at load). Move detailed content to topic files and keep MEMORY.md as a concise index.\" '{hookSpecificOutput: {hookEventName: \"PostToolUse\", additionalContext: $m}}'; fi; fi; fi"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/postwrite-source-check.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-plan-review-gate.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-foreclosure-grounding.sh"
-          },
-          {
-            "type": "command",
-            "command": "bash /Users/alien/Projects/skills/hooks/posttool-decision-backstamp.sh"
           }
         ]
       },
@@ -266,47 +189,11 @@
         ]
       },
       {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-bash-failure-loop.sh",
-            "statusMessage": "Checking for failure loops..."
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-background-portfolio.sh"
-          }
-        ]
-      },
-      {
         "matcher": "Skill",
         "hooks": [
           {
             "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/posttool-skill-log.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Read",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-dup-read.sh"
-          },
-          {
-            "type": "command",
-            "command": "bash /Users/alien/Projects/skills/hooks/posttool-decision-currency.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "mcp__research__read_paper|mcp__research__fetch_paper|mcp__research__search_papers|mcp__research__search_preprints|mcp__exa__web_search_exa|mcp__exa__web_search_advanced_exa|mcp__exa__crawling_exa|mcp__brave-search__brave_web_search|mcp__brave-search__brave_news_search|mcp__firecrawl__firecrawl_scrape|mcp__firecrawl__firecrawl_extract|mcp__scite__search_literature",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-research-reformat.sh"
           }
         ]
       },
@@ -325,15 +212,6 @@
           {
             "type": "command",
             "command": "/Users/alien/.claude/hooks/posttool-loop-tracker.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-bgrun-watcher-nudge.sh"
           }
         ]
       },
@@ -496,15 +374,6 @@
       }
     ],
     "PostToolUseFailure": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-bash-failure-loop.sh"
-          }
-        ]
-      },
       {
         "hooks": [
           {
