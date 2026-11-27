@@ -9,7 +9,7 @@
 
 ## Autonomous runs & escalation
 - In autonomous loops, advance real work on each tick (build, verify, red-team, fix tooling hotspots) rather than idling on timers.
-- Escalate genuine blockers (spend, irreversible/outward-facing actions, operator-only accounts, structural deadlocks) to loop-root `HUMAN.md` (with `session: <id>`) rather than blocking silently; stop if no front can progress without wasting resources.
+- Escalate genuine blockers (spend, irreversible/outward-facing actions, operator-only accounts, structural deadlocks) directly to the user rather than looping or blocking silently; stop if no front can progress without wasting resources.
 
 ## Watching jobs & teammates
 - Arm a Monitor when remaining ETA < timeout (caps at 60 min). Pair teammate watches with ground-truth status checks (`lane-stall-watch` for dead/unread teammates; `SendMessage(..., notify_when_idle: true)` for peer sessions).
