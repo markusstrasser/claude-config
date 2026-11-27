@@ -8,23 +8,16 @@ trap 'printf "{}\n"; exit 0' ERR
 
 INPUT=$(cat)
 
-SESSION_CWD_JSON="$(printf '%s' "$INPUT" | python3 -c '
-import json
-import sys
-
+IFS=$'\t' read -r SESSION CWD < <(printf '%s' "$INPUT" | python3 -c '
+import json, sys
 try:
     data = json.load(sys.stdin)
 except Exception:
     data = {}
-
-print(json.dumps({
-    "session": data.get("session_id", ""),
-    "cwd": data.get("cwd", ""),
-}))
-' 2>/dev/null || printf '{"session":"","cwd":""}')"
-
-SESSION="$(printf '%s' "$SESSION_CWD_JSON" | python3 -c 'import json, sys; print(json.load(sys.stdin).get("session", ""))' 2>/dev/null || true)"
-CWD="$(printf '%s' "$SESSION_CWD_JSON" | python3 -c 'import json, sys; print(json.load(sys.stdin).get("cwd", ""))' 2>/dev/null || true)"
+s = str(data.get("session_id", "") or "").replace("\t", " ").replace("\n", " ")
+c = str(data.get("cwd", "") or "").replace("\t", " ").replace("\n", " ")
+print(f"{s}\t{c}")
+' 2>/dev/null || printf '\t\n')
 
 [ -z "$SESSION" ] || [ -z "$CWD" ] && { printf '{}\n'; exit 0; }
 

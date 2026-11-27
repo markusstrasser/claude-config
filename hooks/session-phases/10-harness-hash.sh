@@ -1,37 +1,10 @@
 #!/usr/bin/env bash
 # Phase 10: Compute harness version hash for provenance tracking.
 # SHA256 of all active harness files (CLAUDE.md, rules, settings.json).
-# Written to /tmp for receipt pickup; emitted as additionalContext.
+# Written to /tmp for sessionend-log.sh pickup.
 # Expects: $SESSION, $CWD set by parent.
 
-HASH_INPUT=""
-for f in \
-    "$HOME/.claude/CLAUDE.md" \
-    "$CWD/CLAUDE.md" \
-    "$HOME/.claude/settings.json" \
-    "$CWD/.claude/settings.json"; do
-    [ -f "$f" ] && HASH_INPUT+="---$f---$(cat "$f")"
-done
-
-# Global rules
-for f in "$HOME/.claude/rules/"*.md; do
-    [ -f "$f" ] && HASH_INPUT+="---$f---$(cat "$f")"
-done
-
-# Project rules
-for f in "$CWD/.claude/rules/"*.md; do
-    [ -f "$f" ] && HASH_INPUT+="---$f---$(cat "$f")"
-done
-
-[ -z "$HASH_INPUT" ] && return 0
-
-HARNESS_HASH=$(printf '%s' "$HASH_INPUT" | shasum -a 256 | cut -c1-16)
-
-# Persist for receipt pickup at session end
-echo "$HARNESS_HASH" > "/tmp/session-harness-${SESSION}.txt"
-
-# Also store the file list for diff tracking
-FILE_LIST=""
+FILES=()
 for f in \
     "$HOME/.claude/CLAUDE.md" \
     "$CWD/CLAUDE.md" \
@@ -39,6 +12,17 @@ for f in \
     "$CWD/.claude/settings.json" \
     "$HOME/.claude/rules/"*.md \
     "$CWD/.claude/rules/"*.md; do
-    [ -f "$f" ] && FILE_LIST+="$(basename "$f") "
+    [ -f "$f" ] && FILES+=("$f")
+done
+
+[ "${#FILES[@]}" -eq 0 ] && return 0
+
+# Single shasum invocation over all active files (avoids per-file bash cat loops).
+HARNESS_HASH=$(shasum -a 256 "${FILES[@]}" 2>/dev/null | shasum -a 256 | cut -c1-16)
+echo "$HARNESS_HASH" > "/tmp/session-harness-${SESSION}.txt"
+
+FILE_LIST=""
+for f in "${FILES[@]}"; do
+    FILE_LIST+="${f##*/} "
 done
 echo "$FILE_LIST" > "/tmp/session-harness-files-${SESSION}.txt"
