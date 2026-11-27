@@ -16,6 +16,6 @@
 - Positive-control watcher filters at arm time (matches a synthetic event line AND 0 existing log lines); use `/usr/bin/grep --line-buffered` rather than buffered shell `grep`. Prefer per-item progress lines over wider watches.
 
 ## Killing and liveness
-- Never `pkill -f` a substring on multi-job trees. Check `pgrep -fl '<pat>' | redact-env` first; prefer recorded PIDs (`ps -o pid=,etime=,stat=,comm= -p <PID>` + `pgrep -P <PID>`).
-- Pipe full-argument process listings (`pgrep -fl`, `ps aux`/`-ef`, `ps -o args`) through `redact-env` so environment API keys never enter transcripts.
+- Never `pkill -f` a substring on multi-job trees. Check `pgrep -fl '<pat>'` first; prefer recorded PIDs (`ps -o pid=,etime=,stat=,comm= -p <PID>` + `pgrep -P <PID>`).
+- Pipe environment-dumping process listings (`ps -E`, `ps eww`, `ps axE`) through `redact-env` so environment API keys never enter transcripts.
 - When a subagent or lane dies, check its `failureReason` against `~/.claude/references/subagent-death-classes.md` (rate limit, spend limit, 529, auth) before retrying.
