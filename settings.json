@@ -39,7 +39,7 @@
     "deny": [],
     "defaultMode": "auto"
   },
-  "model": "fable",
+  "model": "opus",
   "enabledMcpjsonServers": [
     "exa"
   ],
@@ -133,7 +133,7 @@
         ]
       },
       {
-        "matcher": "WebFetch|mcp__research__fetch_paper|mcp__research__save_paper|Bash",
+        "matcher": "WebFetch|mcp__research__fetch_paper|mcp__research__save_paper",
         "hooks": [
           {
             "type": "command",
@@ -176,10 +176,6 @@
           },
           {
             "type": "command",
-            "command": "python3 /Users/alien/Projects/skills/hooks/pretool-inventory-dispatch.py"
-          },
-          {
-            "type": "command",
             "command": "python3 /Users/alien/Projects/skills/hooks/pretool-worktree-staleness-guard.py",
             "statusMessage": "Checking worktree base freshness vs origin/main..."
           }
@@ -198,19 +194,7 @@
           },
           {
             "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/pretool-regression-dag-gate.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/pretool-research-provenance-warn.sh"
-          },
-          {
-            "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/pretool-raw-openai-guard.sh"
-          },
-          {
-            "type": "command",
-            "command": "python3 /Users/alien/Projects/skills/hooks/pretool-live-batch-edit-guard.py"
           }
         ]
       },
@@ -256,27 +240,7 @@
           },
           {
             "type": "command",
-            "command": "/Users/alien/.claude/hooks/posttool-unsourced-claim-check.sh"
-          },
-          {
-            "type": "command",
-            "command": "bash /Users/alien/Projects/agent-infra/scripts/hooks/null-result-advisory.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-verify-before-expand.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/postwrite-frontier-timeliness.sh"
-          },
-          {
-            "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/posttool-plan-review-gate.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/.claude/hooks/posttool-canonical-tool-probe.sh"
           },
           {
             "type": "command",
@@ -308,18 +272,6 @@
             "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/posttool-bash-failure-loop.sh",
             "statusMessage": "Checking for failure loops..."
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-verify-before-expand.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/postcommit-propagate-check.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-bash-poll.sh"
           },
           {
             "type": "command",
@@ -457,10 +409,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/userprompt-context-warn.sh"
-          },
-          {
-            "type": "command",
             "command": "/Users/alien/.claude/hooks/tab-color.sh working"
           },
           {
@@ -482,10 +430,6 @@
           {
             "type": "command",
             "command": "python3 /Users/alien/Projects/skills/hooks/userprompt-session-limit-guard.py"
-          },
-          {
-            "type": "command",
-            "command": "python3 /Users/alien/Projects/skills/hooks/userprompt-disk-reclaim-suggest.py"
           }
         ]
       }
@@ -500,14 +444,6 @@
           {
             "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/sessionstart-peer-session-warn.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/sessionstart-daemon-twin-warn.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/sessionstart-worktree-freshness.sh"
           },
           {
             "type": "command",
@@ -555,10 +491,6 @@
           {
             "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/subagent-epistemic-gate.sh"
-          },
-          {
-            "type": "command",
-            "command": "python3 /Users/alien/Projects/skills/hooks/stop-llmx-child-guard.py"
           }
         ]
       }
@@ -657,10 +589,10 @@
   "effortLevel": "medium",
   "modelSettings": {
     "claude-fable-5-2": {
-      "effortLevel": "xhigh"
+      "effortLevel": "medium"
     },
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "xhigh"
     }
   },
   "autoCompactWindow": 400000,

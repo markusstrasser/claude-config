@@ -157,10 +157,12 @@ title = sys.argv[1]
 body = sys.argv[2]
 escaped_body = body.replace("\\", "\\\\").replace('"', '\\"')
 escaped_title = title.replace("\\", "\\\\").replace('"', '\\"')
-subprocess.run(
+subprocess.Popen(
     ["osascript", "-e", f'display notification "{escaped_body}" with title "{escaped_title}"'],
-    capture_output=True,
-    timeout=5,
+    stdin=subprocess.DEVNULL,
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+    start_new_session=True,
 )
 PY
 
