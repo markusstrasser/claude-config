@@ -318,6 +318,10 @@
           {
             "type": "command",
             "command": "python3 /Users/alien/Projects/skills/hooks/userprompt-session-limit-guard.py"
+          },
+          {
+            "type": "command",
+            "command": "/Users/alien/Projects/skills/hooks/userprompt-gate-digest.sh"
           }
         ]
       }
