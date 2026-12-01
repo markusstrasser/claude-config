@@ -80,9 +80,9 @@ Agent-infra is the hub: `just -f ~/Projects/agent-infra/justfile orient` for the
 </orientation>
 
 <context_management>
-For a continuation, read the relevant checkpoint and verify claimed commits before resuming. Write a checkpoint when compaction is imminent. Consult project memory when prior decisions affect the task, rather than loading daily notes for every edit.
+For a continuation, read the relevant checkpoint and verify claimed commits before resuming. Write a checkpoint when compaction is imminent. Record durable lessons and preferences in the docs that own the subject.
 
-Session notes use the project's `memory/YYYY-MM-DD.md`; stable knowledge uses its `MEMORY.md`. Plans live in `.claude/plans/{session_id[:8]}-{slug}.md` (ignored; expire after 14 days).
+Plans live in `.claude/plans/{session_id[:8]}-{slug}.md` (ignored; expire after 14 days).
 
 For multi-input synthesis, account for every input, justify omissions, and ground conclusions in source evidence.
 </context_management>
@@ -102,7 +102,7 @@ User instructions outrank skill guidelines. A skill cannot cancel existing autho
 </skill_precedence>
 
 <subagent_usage>
-The parent owns taste, architecture, grading and holistic decisions. A tool or skill we build takes model and effort from its caller; what it ships with is a default the caller can override. Every headless launch (`claude -p`, `codex exec`, llmx, a lane) names its model and effort on the command line, a resume its effort, and every agent definition carries `model:` and `effort:`: nothing we start reads them from what an interactive session last saved (doctor `headless-pins`). Give workers file ownership and exact validation commands; use managed worktrees for parallel mutations. Analysis agents do not commit.
+Use parallel agents for worthwhile independent work when session rules permit. The parent owns taste, architecture, grading and holistic decisions. A tool or skill we build takes model and effort from its caller; what it ships with is a default the caller can override. Every headless launch (`claude -p`, `codex exec`, llmx, a lane) names its model and effort on the command line, a resume its effort, and every agent definition carries `model:` and `effort:`: nothing we start reads them from what an interactive session last saved (doctor `headless-pins`). Give workers file ownership and exact validation commands; use managed worktrees for parallel mutations. Analysis agents do not commit.
 
 Subagents return concise, evidence-cited findings (covering what was checked and skipped). On an idle notification read the output before redispatch; reconcile coverage against actual changes. Abandon an agent only on evidence it is stuck.
 </subagent_usage>
