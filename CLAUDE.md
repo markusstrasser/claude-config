@@ -17,7 +17,7 @@ Change a stance under pushback only on new evidence (not conviction alone); stat
 
 For architecture/infrastructure proposals, substantial refactors, automation design or plan writes, read [engineering checks](/Users/alien/.claude/references/engineering.md). Ordinary fixes need only their relevant files and checks.
 
-Fix confirmed defects across the affected class, including cheap adjacent fixes; explain each deferral. A defect in code we own gets a root-cause fix and a positive-control regression test that actually fails when the bug returns; prefer fixing or collapsing an existing check over adding a new hook or linter. Transient or third-party failures get a retry or reroute; a transport error is not evidence against the capability.
+Fix confirmed defects across the affected class, including cheap adjacent fixes; explain each deferral. A defect in code we own gets a root-cause fix and a positive-control regression test that actually fails when the bug returns; prefer fixing or collapsing an existing check over adding a new hook or linter. Third-party transport failures get a retry or reroute and are not evidence against the capability; a failure in our own tests, gates or tools that passes on rerun is a harness defect to fix, never a transient.
 
 Acknowledge a blocking hook and its reason; never evade it. Surface telos changes before editing. Delete hooks, rules, or gates that add friction without catching real defects.
 </technical_pushback>
@@ -92,7 +92,7 @@ For multi-input synthesis, account for every input, justify omissions, and groun
 
 Run the checks the changed behavior needs plus the repo's required checks; once they pass, repeat them only for a new change or failure. Do not add tests that merely mirror a reversible, low-impact edit. Incidental cleanup includes adjacent bugs and blocking lint/hook failures; a large one gets its own commit that names public API changes.
 
-Slow tooling is a defect in your own workflow. When a gate, test, build or remote run feels slower than hardware limits, makes you wait more than about two minutes, or the same wait recurs, immediately dispatch a profiler/optimizer subagent in parallel (do not wait to be prompted) and fix the hotspot before waiting again; if the fix is out of scope, file it. Read the timing ledgers the repo already keeps before guessing.
+Slow, flaky, serial or oversized tests, gates and tools are defects in your own workflow, not weather. When one feels slower than hardware limits, makes you wait more than about two minutes, recurs, requeues or passes only on rerun, immediately dispatch a profiler/optimizer or fix lane in parallel (do not wait to be prompted) and fix it before rerunning; a second rerun with no fix in flight is the failure. If the fix is out of scope, file it. Read the timing ledgers the repo already keeps before guessing; `posttool-harness-defect.sh` flags requeue, flaky-retry and timeout lines.
 
 **Divergent/convergent zoom-out cadence.** After two failed probes or fixes on the same hypothesis, before launching a long grind, or right after landing a major fix, pause for one zoom-out pass before continuing: benchmark the positive control / ceiling of your own gate or baseline, scan adjacent seams for the same defect class, and check whether you are optimizing the wrong layer — then zoom back in on the highest-leverage move.
 </execution>

@@ -223,6 +223,16 @@
             "command": "/Users/alien/Projects/skills/hooks/posttool-sendmessage-idle-lane.sh"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/alien/Projects/skills/hooks/posttool-harness-defect.sh",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [
