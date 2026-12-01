@@ -72,7 +72,7 @@ ML/CS work (papers, discussion, lab posts and the operator's bookmarks since Jan
 
 Training or evaluating a learner or agent harness: load the `ml-ladder` skill for its lever table, kill-switch and trace-reading loop. Run `preflight_check.py` only before paid runs (>$5) or promotion claims to the operator; local $0 iterations need only a 3-line log (hypothesis, immutable referee score vs baseline, keep/kill) — never per-probe manifests, `source.zip` bundles or bespoke recount scripts. If two consecutive attempts on one mechanism fail to move the headline referee score, stop and pivot the mechanism; do not chase <20% speedups, bitwise trainer-refactor parity or paperwork while capability is flat. A score a trivial policy also reaches, or a zero with no positive control, is not reported as a result.
 
-Prior discussions: `agentlogs search --project <repo> "query"` or `agentlogs recent`. Search the operator's `~/Projects` and relevant sibling READMEs before proposing a tool-shaped capability.
+Prior discussions: `agentlogs search --project <repo> "query"` or `agentlogs recent`. Before writing any tool, script, gate or selector, search for an existing one: the operator's `~/Projects` and sibling READMEs, then the ecosystem (crates.io, PyPI, npm, the docs of tools we already run, e.g. nextest filtersets); name what you checked in the commit body.
 </agent_toolbelt>
 
 <orientation>
