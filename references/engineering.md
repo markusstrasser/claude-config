@@ -9,6 +9,7 @@ Read for architecture or infrastructure proposals, substantial refactors, automa
 4. **Validate at 1/10 the complexity first.** Minimize maintenance surface, not dev time.
 5. **Native tool first** — `just` recipe, SQLite view, git hook, launchd plist, shell pipeline. New scripts carry a `Native-First:` trailer.
 6. **New skills/checklists ship with a retrodiction calibration** — FN against real held-out incidents, FP against real shipped-good work. Uncalibrated = an instrument with unknown error rates (arc-agi research/2026-07-16-doe-calibration.md).
+7. **Incremental vs clean-slate cut (before any multi-phase refactor):** Separate code whose value is *accumulated empirical ground truth* (sim rules, domain oracles, recorded fixtures, verified math) from *glue, orchestration, training/eval harnesses, or dev tooling*. Mutate empirical-truth code incrementally; for heavily drifted glue/harness/tooling subsystems, explicitly price **extract invariants → keep 5–10 primitives → delete the rest → rebuild clean in one shot** against an incremental migration before starting. Never spend dozens of commits preserving intermediate compatibility with scaffolding you intend to delete (arena Dec 2026: ~40–50% of a 3-day seat-boundary refactor went to keeping dying `ratchet`/`PyBatch`/`ARSP`/`QUALIFICATION` scaffolding green across intermediate commits).
 
 ### Operational rules
 - **Surface architectural ceilings** before compute-heavy exploration (>10 min); the user decides.
