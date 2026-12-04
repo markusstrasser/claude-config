@@ -27,4 +27,10 @@ Before writing or executing a **high-blast-radius** plan or design, settle what 
 - **Liveness:** Before refactoring or converting named functions/handlers, grep for production call sites. Targets referenced only by their own definition and tests are dead code — delete them, don't convert them.
 - **Joins:** Before proposing a cross-entity join on a field (`id`, `claim_id`, etc.), grep and read both declarations and the actual mapping/caller. Verify key format, direction, and a live consumer empirically — reviewers reading prose miss broken joins.
 
+## Review loop discipline (cap churn)
+
+- **Disposition-only R1:** R0 reviews `BASE..R0`; R1 uses one reviewer to check only R0 `BLOCK` dispositions and regressions in `R0..R1` (no re-fishing across `BASE..R1`). Cap at 2 rounds; new exotic edge cases found at R1 log as follow-ups.
+- **Coordinator owns triage:** Reviewers report; the parent/coordinator decides `BLOCK` vs `FOLLOW_UP` (never lock downgrades to the reviewer). `BLOCK` = real/smoke crash, wrong output on realistic in-scope inputs, contract/safety violation, or broken test/receipt; synthetic adversarial pathologies and untouched pre-existing bugs log as follow-ups. Freeze scope on fix rounds instead of rewriting adjacent subsystems.
+- **Fail-fast pre-gate:** Require exit `0` on all local gate and smoke receipts before launching a review.
+
 Dated evidence: `~/.claude/references/plan-review-gate-evidence.md`.
