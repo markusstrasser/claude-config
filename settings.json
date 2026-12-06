@@ -8,7 +8,9 @@
     "CLAUDE_STREAM_IDLE_TIMEOUT_MS": "180000",
     "ENABLE_PROMPT_CACHING_1H": "1",
     "CLAUDE_CODE_LOOP_KEEPALIVE": "1",
-    "SLASH_COMMAND_TOOL_CHAR_BUDGET": "32000"
+    "SLASH_COMMAND_TOOL_CHAR_BUDGET": "32000",
+    "GIT_CONFIG_GLOBAL": "/Users/alien/.claude/agent-env.gitconfig",
+    "PYTHONUNBUFFERED": "1"
   },
   "attribution": {
     "commit": "",
@@ -231,6 +233,16 @@
             "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/posttool-harness-defect.sh",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /Users/alien/Projects/agent-infra/scripts/hooks/transcript-telemetry-alarm.py --dialect claude",
+            "timeout": 5
           }
         ]
       }

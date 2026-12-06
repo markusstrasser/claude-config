@@ -1,0 +1,6 @@
+# Agent global gitconfig (no difft external diff, no interactive delta pager;
+# inherits all other settings from ~/.gitconfig.common)
+[include]
+	path = ~/.gitconfig.common
+[core]
+	pager = cat
