@@ -5,27 +5,18 @@ paths:
 
 # Plan Review Gate
 
-Before writing or executing a **high-blast-radius** plan or design, settle what probes and quick tests can settle, then review only what remains: premises no probe settles, shared interfaces/contracts, and costly or irreversible steps. Continue already-authorized implementation after resolving findings; otherwise present a concrete decision to the user.
+Settle everything quick probes and local tests can decide before spending cross-model review. Review **only** what cannot be verified quickly and decisively locally: unprobed premises, shared contracts, silent math/domain errors that survive local tests, and costly or irreversible steps. Continue already-authorized work after resolving findings.
 
-## When to run cross-model review
+## When to review (and when to skip)
 
-**Run when ALL hold:**
-- New non-trivial design (3+ phases or spans 2+ projects, adds a dependency/architectural pattern, or takes >1 session to reverse)
-- Load-bearing uncertainty remains that local probes/tests cannot settle
+- **Review only when:** (1) a costly/irreversible first launch of a new execution route (use one repo-access reviewer tracing actual code, not prose-only review), (2) retiring an actively used scientific stage or dataset, or (3) a multi-phase/multi-repo design still carries load-bearing uncertainty that local probes cannot settle.
+- **Skip review for:** small/single-phase work, plumbing, CLI/packaging, docs, cleanup, or anything whose failures show up decisively in local tests within the session. Cap at 2 rounds unless a P0/P1 semantic defect remains open.
 
-**Always run for:**
-- Retiring an actively used scientific capability (stage or dataset)
-- First paid or irreversible launch of a new execution route (use a repo-access reviewer tracing actual code, not prose-only review)
+## Grounding checks (always cheap — run before proposing)
 
-**Skip when:**
-- Small/single-phase work, plumbing, CLI/packaging, docs, cleanup/deletions, or anything whose failures show up in local tests within the session.
-- Cap review at 2 rounds unless a P0/P1 semantic defect remains open.
-
-## Grounding checks for plans
-
-- **Probe-backed numbers:** Any count, line, or size feeding an owner decision cites the command that produced it (or says unprobed).
-- **Liveness:** Before refactoring or converting named functions/handlers, grep for production call sites. Targets referenced only by their own definition and tests are dead code — delete them, don't convert them.
-- **Joins:** Before proposing a cross-entity join on a field (`id`, `claim_id`, etc.), grep and read both declarations and the actual mapping/caller. Verify key format, direction, and a live consumer empirically — reviewers reading prose miss broken joins.
+- **Probe-backed numbers:** Cite the command behind any count, line, or size feeding an owner decision (or mark `unprobed`).
+- **Liveness:** Grep production call sites before refactoring; targets only in their own definition and tests are dead code — delete them.
+- **Joins:** Before proposing a cross-entity join (`id`, `claim_id`, etc.), inspect both declarations and a live consumer empirically.
 
 ## Review loop discipline (cap churn)
 

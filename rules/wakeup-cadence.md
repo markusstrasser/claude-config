@@ -1,21 +1,9 @@
 # Wakeup Cadence & Background Job Discipline
 
-> Incident narratives and history: `~/.claude/references/wakeup-cadence-evidence.md`.
+> Incident history: `~/.claude/references/wakeup-cadence-evidence.md`.
 
-## Background jobs & waiting
-- ~15 routines / 24h / account across CronCreate + ScheduleWakeup + RemoteTrigger. Prefer synchronous waits for jobs < 270s (`until <done-test>; do sleep 5; done` or a Monitor) or `launchd` for standing jobs.
-- **Background Bash gets reaped** (~2–4 min and ~57 min). Split long work per unit; use `bgrun <name> -- <cmd>` (`~/Projects/skills/bin/bgrun`, or `--launchd` to outlive the terminal) or `lane run` for worktree-isolated workers. Never pipe a background command through `| tail` (kills swallow output). Test file CONTENT, not mere existence.
-- Never schedule against self-imposed "revisit by DATE" reminders — trigger on external state or evidence.
-
-## Autonomous runs & escalation
-- In autonomous loops, advance real work on each tick (build, verify, red-team, fix tooling hotspots) rather than idling on timers.
-- Escalate genuine blockers (spend, irreversible/outward-facing actions, operator-only accounts, structural deadlocks) directly to the user rather than looping or blocking silently; stop if no front can progress without wasting resources.
-
-## Watching jobs & teammates
-- Arm a Monitor when remaining ETA < timeout (caps at 60 min). Pair teammate watches with ground-truth status checks (`lane-stall-watch` for dead/unread teammates; `SendMessage(..., notify_when_idle: true)` for peer sessions).
-- Positive-control watcher filters at arm time (matches a synthetic event line AND 0 existing log lines); use `/usr/bin/grep --line-buffered` rather than buffered shell `grep`. Prefer per-item progress lines over wider watches.
-
-## Killing and liveness
-- Never `pkill -f` a substring on multi-job trees. Check `pgrep -fl '<pat>'` first; prefer recorded PIDs (`ps -o pid=,etime=,stat=,comm= -p <PID>` + `pgrep -P <PID>`).
-- Pipe environment-dumping process listings (`ps -E`, `ps eww`, `ps axE`) through `redact-env` so environment API keys never enter transcripts.
-- When a subagent or lane dies, check its `failureReason` against `~/.claude/references/subagent-death-classes.md` (rate limit, spend limit, 529, auth) before retrying.
+- **Routine budget:** ~15 routines / 24h / account across CronCreate + ScheduleWakeup + RemoteTrigger. Use synchronous waits for <270s jobs (`Monitor` or short loop) and `launchd` for standing jobs; never schedule self-imposed "revisit by DATE" reminders.
+- **Background Bash gets reaped** (~2–4 min and ~57 min). Use `bgrun <name> -- <cmd>` (`--launchd` to outlive terminal) or `lane run` for long/isolated work. Never pipe background commands through `| tail`; check file content, not mere existence.
+- **Watching jobs & teammates:** Arm a `Monitor` when ETA < 60 min; positive-control filters at arm time (matches a synthetic event line AND 0 existing log lines) and use `/usr/bin/grep --line-buffered`. Pair teammate watches with `lane-stall-watch` or `SendMessage(..., notify_when_idle: true)`.
+- **Confirm a detached launch started before waiting on it:** within a minute, read the job's first progress artifact (a lane's `~/.cache/lanes/<name>.json` and growing log). `bgrun --launchd … lane run` hides a lane preflight refusal (exit 2) in bgrun's log. The lane writes `<name>.done` with `EXIT=2` for a refusal (skills ecb2747), but a refused re-run of a finished name keeps its old `.done`. Waits also fire on a flat log, not only on done.
+- **Killing & liveness:** Never `pkill -f` a substring on multi-job trees (`pgrep -fl` / recorded PIDs first). Pipe `ps -E`/`ps eww`/`ps axE` through `redact-env`. Before retrying a dead subagent/lane, check `failureReason` against `~/.claude/references/subagent-death-classes.md` (and on session-limit kills, wait past the reset clock).

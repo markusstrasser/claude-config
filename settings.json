@@ -30,11 +30,6 @@
       "Edit(**/.claude/plans/**)",
       "Edit(**/.claude/checkpoint.md)",
       "Edit(**/CLAUDE.md)",
-      "mcp__fmp__get_company_profile",
-      "mcp__fmp__get_insider_trading",
-      "mcp__fmp__get_price_target",
-      "mcp__fmp__get_analyst_estimates",
-      "mcp__fmp__get_analyst_ratings",
       "mcp__exa__web_search_exa",
       "mcp__exa__web_search_advanced_exa"
     ],
@@ -61,9 +56,6 @@
     "census-data": "off",
     "corpus": "off",
     "manim-animations": "off",
-    "oura-ring": "off",
-    "review-animations": "off",
-    "neurokit2": "off",
     "research-ops": "off",
     "verify-before": "off",
     "dataset-register": "off",
@@ -73,16 +65,7 @@
     "execute": "off",
     "eval": "name-only",
     "debug": "off",
-    "cursor-agent": "off",
     "person-into-scene": "off",
-    "docx": "off",
-    "docs": "off",
-    "pptx": "off",
-    "xlsx": "off",
-    "pdf": "off",
-    "morning": "off",
-    "skill-creator": "off",
-    "import-memory": "off",
     "trending-scout": "off",
     "interface-thinking": "off",
     "bio-verify": "off"
@@ -99,6 +82,15 @@
       }
     ],
     "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /Users/alien/Projects/agent-infra/scripts/hooks/pretool-circuit-breaker.py --dialect claude",
+            "timeout": 5
+          }
+        ]
+      },
       {
         "matcher": "Bash",
         "hooks": [
@@ -191,29 +183,11 @@
         ]
       },
       {
-        "matcher": "Agent",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-subagent-output-check.sh"
-          }
-        ]
-      },
-      {
         "matcher": "ScheduleWakeup|CronCreate",
         "hooks": [
           {
             "type": "command",
             "command": "/Users/alien/.claude/hooks/posttool-loop-tracker.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "SendMessage",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/posttool-sendmessage-idle-lane.sh"
           }
         ]
       },
@@ -251,20 +225,7 @@
           },
           {
             "type": "command",
-            "command": "/Users/alien/.claude/hooks/stop-verify-claims.sh"
-          },
-          {
-            "type": "command",
             "command": "/Users/alien/.claude/hooks/stop-notify.sh"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/stop-context-wrapup.py",
-            "timeout": 10
           }
         ]
       }
@@ -291,6 +252,10 @@
           {
             "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/postcompact-verify.sh"
+          },
+          {
+            "type": "command",
+            "command": "python3 /Users/alien/Projects/agent-infra/scripts/hooks/session-state-refresh.py"
           }
         ]
       }
@@ -308,15 +273,15 @@
           },
           {
             "type": "command",
-            "command": "python3 /Users/alien/Projects/skills/hooks/userprompt-prior-context.py"
-          },
-          {
-            "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/userprompt-clock.sh"
           },
           {
             "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/userprompt-gate-digest.sh"
+          },
+          {
+            "type": "command",
+            "command": "python3 /Users/alien/Projects/agent-infra/scripts/hooks/session-state-refresh.py"
           }
         ]
       }
@@ -335,6 +300,10 @@
           {
             "type": "command",
             "command": "python3 /Users/alien/Projects/skills/hooks/userprompt-disk-reclaim-suggest.py"
+          },
+          {
+            "type": "command",
+            "command": "python3 /Users/alien/Projects/agent-infra/scripts/hooks/session-state-refresh.py"
           }
         ]
       },
@@ -408,16 +377,6 @@
         ]
       }
     ],
-    "MessageDisplay": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/message-timestamp-display.sh"
-          }
-        ]
-      }
-    ],
     "SessionEnd": [
       {
         "hooks": [
@@ -471,13 +430,14 @@
   "autoCompactWindow": 400000,
   "advisorModel": "fable",
   "tui": "default",
+  "autoMemoryEnabled": false,
   "autoDreamEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
   "editorMode": "vim",
   "verbose": false,
+  "autoCompactEnabled": true,
   "switchModelsOnFlag": false,
-  "showMessageTimestamps": true,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true
