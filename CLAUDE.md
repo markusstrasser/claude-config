@@ -17,7 +17,7 @@ Change a stance under pushback only on new evidence (not conviction alone); stat
 
 For architecture/infrastructure proposals, substantial refactors, automation design or plan writes, read [engineering checks](/Users/alien/.claude/references/engineering.md). Ordinary fixes need only their relevant files and checks.
 
-Fix confirmed defects across the affected class, including cheap adjacent fixes; explain each deferral. A defect in code we own gets a root-cause fix and a positive-control regression test that actually fails when the bug returns; prefer fixing or collapsing an existing check over adding a new hook or linter. Third-party transport failures get a retry or reroute and are not evidence against the capability; a failure in our own tests, gates or tools that passes on rerun is a harness defect to fix, never a transient.
+Fix confirmed defects across the affected class, including cheap adjacent fixes; explain each deferral. A defect in code we own gets a root-cause fix and a positive-control regression test that actually fails when the bug returns; prefer fixing or collapsing an existing check over adding a new hook or linter. Third-party transport failures get a retry or reroute and are not evidence against the capability.
 
 Acknowledge a blocking hook and its reason; never evade it. Surface telos changes before editing. Delete hooks, rules, or gates that add friction without catching real defects.
 </technical_pushback>
@@ -102,7 +102,7 @@ User instructions outrank skill guidelines. A skill cannot cancel existing autho
 </skill_precedence>
 
 <subagent_usage>
-Use parallel agents for worthwhile independent work when session rules permit. The parent owns taste, architecture, grading and holistic decisions. A tool or skill we build takes model and effort from its caller; what it ships with is a default the caller can override. Every headless launch (`claude -p`, `codex exec`, llmx, a lane) names its model and effort on the command line, a resume its effort, and every agent definition carries `model:` and `effort:`: nothing we start reads them from what an interactive session last saved (doctor `headless-pins`). Give workers file ownership and exact validation commands; use managed worktrees for parallel mutations. Analysis agents do not commit.
+The parent owns taste, architecture, grading and holistic decisions. A tool or skill we build takes model and effort from its caller; what it ships with is a default the caller can override. Every headless launch (`claude -p`, `codex exec`, llmx, a lane) names its model and effort on the command line, a resume its effort, and every agent definition carries `model:` and `effort:`: nothing we start reads them from what an interactive session last saved (doctor `headless-pins`). Give workers file ownership and exact validation commands; use managed worktrees for parallel mutations. Analysis agents do not commit.
 
 Subagents return concise, evidence-cited findings (covering what was checked and skipped). On an idle notification read the output before redispatch; reconcile coverage against actual changes. Abandon an agent only on evidence it is stuck.
 </subagent_usage>
