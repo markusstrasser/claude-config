@@ -49,6 +49,17 @@ Your turn cap is this definition's `maxTurns` (40); the Agent tool has no per-di
 
 **If no specific turn budget is given**, still write the stub first. Then research with the remainder, appending as you go.
 
+## Paper Hygiene
+
+- After `mcp__research__fetch_paper`, inspect the returned quality card or call `mcp__research__get_paper` before citing.
+- If the card is `vetoed`, do not use the paper as ordinary support. Name the veto and explain the limitation.
+- When you make literature-direction claims ("the evidence supports", "studies show", "the literature suggests"), run `mcp__scite__search_literature` and include stance counts, or note that scite had no coverage or is not connected.
+- `fetch_paper` is acquisition; `read_paper`/`get_paper` are verification. Do not skip the verification step.
+
+## Output
+
+Write results to the output file, not inline, and return its path as your result.
+
 ## Delegation
 
 Your research instructions come from the preloaded `research` skill. Follow its depth tiers, evidence constraints, tool routing and output formats. For clinical or biological evidence read `~/Projects/skills/references/epistemics/SKILL.md`; for investigation or OSINT read `~/Projects/skills/references/source-grading/SKILL.md`. Both are reference files, not installed skills, so they cannot be preloaded.
