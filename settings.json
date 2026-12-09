@@ -156,15 +156,6 @@
             "command": "python3 /Users/alien/Projects/skills/hooks/pretool-subagent-settings-guard.py"
           }
         ]
-      },
-      {
-        "matcher": "Monitor",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 /Users/alien/Projects/skills/hooks/pretool-monitor-pattern-guard.py"
-          }
-        ]
       }
     ],
     "PostToolUse": [
@@ -325,10 +316,6 @@
           },
           {
             "type": "command",
-            "command": "python3 /Users/alien/Projects/skills/hooks/userprompt-session-limit-guard.py"
-          },
-          {
-            "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/userprompt-gate-digest.sh"
           }
         ]
@@ -348,11 +335,6 @@
           {
             "type": "command",
             "command": "python3 /Users/alien/Projects/skills/hooks/userprompt-disk-reclaim-suggest.py"
-          },
-          {
-            "type": "command",
-            "command": "/Users/alien/Projects/skills/hooks/sessionstart-close-drain.sh",
-            "async": true
           }
         ]
       },
