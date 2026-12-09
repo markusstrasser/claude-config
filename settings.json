@@ -321,10 +321,6 @@
           },
           {
             "type": "command",
-            "command": "/Users/alien/Projects/agent-infra/scripts/hooks/continuation-directive-guard.py"
-          },
-          {
-            "type": "command",
             "command": "/Users/alien/Projects/skills/hooks/userprompt-clock.sh"
           },
           {
