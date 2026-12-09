@@ -7,7 +7,7 @@ paths:
 
 Operational limits of external tools we can't fix. Our own MCP gotchas are in the research MCP's `instructions` field (loaded when MCP is active).
 
-> Tool ROUTING (which engine for which need): `~/Projects/skills/research/references/tool-routing.md` — the global quick-subset (`research-api-routing.md`) was deleted 2026-06-12; the skill is the single owner.
+> Tool ROUTING (which engine for which need): `~/Projects/skills/research/references/tool-routing.md`; the skill is the single owner.
 
 - **PubMed via S2 — allele-specific queries fail** — S2 keyword matching is noisy for pharmacogenomics allele names (CYP3A4*22). Use Exa for PGx queries.
 - **Researcher subagents stop at the turn cap** — `maxTurns: 40` in `~/.claude/agents/researcher.md`; each epoch writes its file first and appends after each check, so a cut run leaves a checkpoint. Give each agent a bounded question, never "find everything".
@@ -16,4 +16,4 @@ Operational limits of external tools we can't fix. Our own MCP gotchas are in th
 - **Exa broad queries return massive, noisy results** — always set `contextMaxCharacters: 3000` on broad sweeps. Full text only for narrow queries. Oversized results can't be parsed.
 - **Exa `crawling_exa` with multiple URLs may return only one** — check all URLs were returned.
 
-For the full 2026-05-19 N=60 failure-mode catalogue (museum-URL fetch failures, pretool burst-hook ceiling, spatial-orientation prose inversion, composer/responsory disambiguation, stylized-vs-literal interpretive claims): see `~/Projects/skills/research/references/tool-history.md` §Failure modes worth knowing (moved there from tool-routing.md on 2026-09-05).
+For the full 2026-05-19 N=60 failure-mode catalogue (museum-URL fetch failures, pretool burst-hook ceiling, spatial-orientation prose inversion, composer/responsory disambiguation, stylized-vs-literal interpretive claims): see `~/Projects/skills/research/references/tool-history.md` §Failure modes worth knowing.

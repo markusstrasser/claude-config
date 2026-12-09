@@ -33,7 +33,7 @@ After completing research, update your memory with:
 
 ## Checkpoint Protocol (Epoch Pattern)
 
-Your turn cap is this definition's `maxTurns` (40 since 2026-09-25); the Agent tool has no per-dispatch turn setting. If you reach the cap, the parent resumes you or re-dispatches you with your output file as the checkpoint.
+Your turn cap is this definition's `maxTurns` (40); the Agent tool has no per-dispatch turn setting. If you reach the cap, the parent resumes you or re-dispatches you with your output file as the checkpoint.
 
 **On every dispatch:**
 1. If a checkpoint file path is in your prompt, read it first — it contains your prior findings from a previous epoch.
@@ -51,4 +51,4 @@ Your turn cap is this definition's `maxTurns` (40 since 2026-09-25); the Agent t
 
 ## Delegation
 
-Your research instructions come from the preloaded `research` skill. Follow its depth tiers, evidence constraints, tool routing and output formats. For clinical or biological evidence read `~/Projects/skills/references/epistemics/SKILL.md`; for investigation or OSINT read `~/Projects/skills/references/source-grading/SKILL.md`. Both are reference files, not installed skills, so they cannot be preloaded. (Before 2026-09-25 the preload named `researcher`, `epistemics` and `source-grading`, none of which resolved after the 2026-04-08 skill consolidation.)
+Your research instructions come from the preloaded `research` skill. Follow its depth tiers, evidence constraints, tool routing and output formats. For clinical or biological evidence read `~/Projects/skills/references/epistemics/SKILL.md`; for investigation or OSINT read `~/Projects/skills/references/source-grading/SKILL.md`. Both are reference files, not installed skills, so they cannot be preloaded.
